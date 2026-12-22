@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { FaAws } from "react-icons/fa";
+import { SiSpringboot, SiRedis, SiKubernetes } from "react-icons/si";
 import { FaReact,FaLaptopCode,FaChartBar,FaJava,FaPython,FaMicrophoneAlt,FaFileWord, FaGitAlt, FaCode, FaEnvelope} from "react-icons/fa";
 import { SiDatabricks,SiMysql,SiPandas,SiOpencv,SiStreamlit,SiKeras, SiAnaconda,SiChartdotjs,SiOpenai,SiAudiomack,SiJupyter, SiFastapi,SiFontawesome, SiBootstrap ,SiPostgresql,  SiSqlite, SiGithub,SiMui,SiJson, SiDjango,SiNpm, SiGooglecolab,SiMongodb,SiExpress, SiApollographql, SiGraphql,SiEslint, SiHuggingface, SiNextdotjs, SiThreedotjs, SiNumpy, SiPlotly, SiPython, SiPytorch, SiScikitlearn, SiSpacy, SiTailwindcss, SiTensorflow, SiTypescript, SiVite } from "react-icons/si";
 import { FaHtml5,FaNodeJs, FaRobot,FaCss3Alt, FaVideo,FaCamera,FaDocker, FaJsSquare, FaGithub}from "react-icons/fa";
@@ -13,6 +15,26 @@ import { ArrowUpRightIcon } from "@heroicons/react/16/solid";
 import TabButton from "./TabButton"; // Import TabButton
 
 const projects = [
+    {
+        title: "Medicare – Healthcare Management Platform",
+        description: "A Java full-stack healthcare platform designed for patient registration, appointment scheduling, doctor management, and role-based dashboards using secure microservices, cloud infrastructure, and cached data access.",
+        tag: ["All", "Web", "Java"],
+        tech: [
+            { name: "Java 17", icon: FaJava, color: "#ED8B00" },
+            { name: "Spring Boot", icon: SiSpringboot, color: "#6DB33F" },
+            { name: "React", icon: FaReact, color: "#61DAFB" },
+            { name: "AWS", icon: FaAws, color: "#FF9900" },
+            { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+            { name: "Redis", icon: SiRedis, color: "#DC382D" },
+            { name: "Microservices", icon: FaCode, color: "#9E77ED" },
+            { name: "Docker", icon: FaDocker, color: "#2496ED" },
+            { name: "Kubernetes", icon: SiKubernetes, color: "#326CE5" },
+            { name: "REST APIs", icon: FaCode, color: "#38BDF8" }
+        ],
+        image: "/projects/medicare.png",
+        href: null, // Add the verified GitHub or live application URL when available.
+        conceptImage: true
+    },
     {
         title: "Yourstruely",
         description: "I have done this project to represent myself to the world",
@@ -103,7 +125,7 @@ const projects = [
         {
         title: "Extract Method Refactor Suggester",
         description: "Here I am intending to make a model using which we can optimize the java code by looking for extract method refactoring opportunities in Java code using Code Property Graphs (CPGs) and multi-view graph embeddings.",
-        tag: ["All", "ML"],
+        tag: ["All", "ML", "Java"],
         tech: [
         { name: "Java", icon: FaJava, color: "#007396" },
         { name: "Python", icon: FaPython, color: "#3776AB" },
@@ -226,6 +248,7 @@ export default function Main() {
 
     const handleTagChange = (tag: string) => {
         setSelectedTag(tag);
+        setShowAll(false);
     };
 
     const filteredProjects = projects.filter((project) =>
@@ -251,8 +274,8 @@ export default function Main() {
                 </motion.div>
 
                 {/* Tag Selection */}
-                <div className="flex justify-center space-x-4 mb-10">
-                    {["All", "Web", "ML"].map((tag) => (
+                <div className="flex flex-wrap justify-center gap-4 mb-10">
+                    {["All", "Web", "Java", "ML"].map((tag) => (
                         <TabButton
                             key={tag}
                             active={selectedTag === tag}
@@ -267,16 +290,16 @@ export default function Main() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
                     {visibleProjects.map((project, i) => (
                         <motion.div
-                            key={i}
+                            key={project.title}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 * i, duration: 0.6 }}
                             whileHover={{ y: -10, transition: { duration: 0.2 } }}
-                            className="group relative h-[500px] rounded-3xl overflow-hidden bg-surface border border-white/10 cursor-pointer"
+                            className={`group relative flex flex-col min-h-[500px] rounded-3xl overflow-hidden bg-surface border border-white/10 ${project.href ? "cursor-pointer" : ""}`}
                         >
                             {/* Image Section */}
                             <motion.div
-                                className="h-[250px] relative"
+                                className="h-[250px] shrink-0 relative"
                                 whileHover={{ scale: 1.05 }}
                                 transition={{ duration: 0.2 }}
                             >
@@ -284,16 +307,21 @@ export default function Main() {
                                     src={project.image}
                                     alt={project.title}
                                     fill
-                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                     className="object-cover"
-                                    priority
+                                    priority={i === 0}
                                 />
+                                {project.conceptImage && (
+                                    <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white">
+                                        Concept illustration
+                                    </span>
+                                )}
                             </motion.div>
                             {/* Content Section */}
-                            <motion.div className="p-6 bg-surface" transition={{ duration: 0.3 }}>
+                            <motion.div className="p-6 bg-surface flex-1" transition={{ duration: 0.3 }}>
                                 <div className="flex justify-between items-start mb-4">
                                     <h3 className="text-2xl font-bold text-content">{project.title}</h3>
-                                    <ArrowUpRightIcon className="h-6 w-6 text-content/50 group-hover:text-primary transition-colors duration-300" />
+                                    {project.href && <ArrowUpRightIcon className="h-6 w-6 shrink-0 text-content/50 group-hover:text-primary transition-colors duration-300" />}
                                 </div>
                                 <p className="text-content/80 mb-4">{project.description}</p>
                                 <div className="flex flex-wrap gap-2">
@@ -308,6 +336,15 @@ export default function Main() {
                                     ))}
                                 </div>
                             </motion.div>
+                            {project.href && (
+                                <a
+                                    href={project.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`Open ${project.title}`}
+                                    className="absolute inset-0 z-10 rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                                />
+                            )}
                         </motion.div>
                     ))}
                 </div>
