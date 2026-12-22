@@ -55,7 +55,7 @@ export default function Hero() {
               transition={{ delay: 0.3, duration: 0.8 }}
               className="text-xl md:text-2xl font-semibold text-content/90 mb-4"
             >
-              Hi, I&apos;m M Kartikeya Datta
+              {"Hi, I'm M Kartikeya Datta"}
             </motion.p>
 
             {/* Animated Professional Title */}
@@ -117,9 +117,12 @@ export default function Hero() {
               href="mailto:kartikeyadatta3@gmail.com?subject=Software%20Development%20Opportunity&body=Hi%20Kartikeya%2C"
               rel="noopener noreferrer"
             >
-              <span className="relative z-10 text-content/90 group-hover:text-primary
-              transition-colors font-bold font-mono">
-                Let&apos;s Connect
+              <span
+                className="relative z-10 text-content/90
+                group-hover:text-primary transition-colors
+                font-bold font-mono"
+              >
+                {"Let's Connect"}
               </span>
 
               <div
@@ -155,7 +158,8 @@ export default function Hero() {
                   repeatType: "mirror",
                 }}
                 className="absolute inset-0 rounded-3xl bg-gradient-to-r
-                from-primary/30 via-secondary/30 to-tertiary/30 opacity-50"
+                from-primary/30 via-secondary/30
+                to-tertiary/30 opacity-50"
               />
 
               {/* Floating Image */}
@@ -167,7 +171,8 @@ export default function Hero() {
                   repeat: Infinity,
                 }}
                 className="relative w-full aspect-square rounded-3xl
-                overflow-hidden border border-white/10 bg-surface backdrop-blur-sm"
+                overflow-hidden border border-white/10
+                bg-surface backdrop-blur-sm"
               >
                 <Image
                   src="/projects/me.jpeg"
@@ -180,8 +185,10 @@ export default function Hero() {
                 />
 
                 {/* Image Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t
-                from-black/80 via-black/10 to-transparent" />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t
+                  from-black/80 via-black/10 to-transparent"
+                />
 
                 {/* Profile Card Text */}
                 <motion.div
@@ -195,7 +202,8 @@ export default function Hero() {
 
                     <motion.span
                       className="block text-lg md:text-xl bg-gradient-to-r
-                      from-primary to-secondary bg-clip-text text-transparent"
+                      from-primary to-secondary
+                      bg-clip-text text-transparent"
                       animate={{
                         backgroundPosition: ["0% 50%", "100% 50%"],
                       }}
@@ -205,7 +213,9 @@ export default function Hero() {
                         repeat: Infinity,
                         repeatType: "mirror",
                       }}
-                      style={{ backgroundSize: "200% 200%" }}
+                      style={{
+                        backgroundSize: "200% 200%",
+                      }}
                     >
                       Building Scalable Cloud-Native Applications
                     </motion.span>
