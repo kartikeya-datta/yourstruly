@@ -55,7 +55,7 @@ export default function Hero() {
               transition={{ delay: 0.3, duration: 0.8 }}
               className="text-xl md:text-2xl font-semibold text-content/90 mb-4"
             >
-              Hi, I'm M Kartikeya Datta
+              Hi, I&apos;m M Kartikeya Datta
             </motion.p>
 
             {/* Animated Professional Title */}
@@ -119,7 +119,7 @@ export default function Hero() {
             >
               <span className="relative z-10 text-content/90 group-hover:text-primary
               transition-colors font-bold font-mono">
-                Let's Connect
+                Let&apos;s Connect
               </span>
 
               <div
